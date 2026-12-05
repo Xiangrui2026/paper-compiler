@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文编译器"
+  short_description: "将符合库内规范的 Markdown 草稿编译为学术论文 PDF"
+  default_prompt: "使用 $paper-compiler 读取 Markdown 论文草稿，按指定模板解析引文并编译 PDF。"

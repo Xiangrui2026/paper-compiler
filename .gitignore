@@ -1,0 +1,19 @@
+# 本地写作规范、稿件、引文数据及任务产物
+/LOCAL.md
+/local/
+/workspaces/
+/inputs/
+/drafts/
+/output/
+/tmp/
+/paper.json
+/references.bib
+
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+*.local.json
+.obsidian/
+*.log

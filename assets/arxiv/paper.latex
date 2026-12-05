@@ -1,0 +1,85 @@
+\documentclass{article}
+\usepackage{arxiv}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array,calc}
+\usepackage{caption}
+\captionsetup[figure]{justification=centering,singlelinecheck=false}
+\newcounter{none}
+\usepackage{xurl}
+\usepackage[section]{placeins}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\vskip 0.4in \@minus 0.1in \center{\@date} \vskip 0.2in}{\vskip 0.18in}{}{}
+\def\fps@figure{htbp}
+\makeatother
+\raggedbottom
+$if(chinese)$
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\makeatletter
+\patchcmd{\@maketitle}{\LARGE\sc}{\LARGE}{}{}
+\makeatother
+\renewenvironment{abstract}{\centerline{\large\bfseries\abstractname}\begin{quote}}{\end{quote}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\keywordname}{\textbf{关键词}}
+$endif$
+$if(has-bibliography)$
+\usepackage[numbers,sort&compress]{natbib}
+$endif$
+\usepackage[hidelinks,unicode]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\real}[1]{#1}
+\makeatletter
+\newsavebox{\pandoc@box}
+\newcommand{\pandocbounded}[1]{%
+  \sbox{\pandoc@box}{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox{\pandoc@box}}%
+  \else\usebox{\pandoc@box}\fi}
+\makeatother
+\setcounter{secnumdepth}{3}
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+
+\title{$title$}
+\author{$if(author)$$author$$endif$$if(affiliation)$\\$affiliation$$endif$}
+\date{}
+
+\begin{document}
+\maketitle
+$if(abstract)$
+\begin{abstract}
+$abstract$
+\end{abstract}
+$endif$
+$if(keywords)$
+\keywords{$keywords$}
+$endif$
+$if(abstract-en)$
+\begingroup
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\keywordname}{\textbf{Keywords}}
+\begin{abstract}
+$abstract-en$
+\end{abstract}
+$if(keywords-en)$
+\keywords{$keywords-en$}
+$endif$
+\endgroup
+$endif$
+
+$body$
+
+$if(has-bibliography)$
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+$endif$
+\end{document}
